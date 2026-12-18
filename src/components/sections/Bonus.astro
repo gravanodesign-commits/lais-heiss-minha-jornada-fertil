@@ -3,9 +3,16 @@ import Eyebrow from '../Eyebrow.astro';
 import Badge from '../Badge.astro';
 import Icon from '../Icon.astro';
 const bonus = [
-  ['apple', 'Cardápio fértil', 'Bônus 1', 'Sugestões do café da manhã ao jantar, com alimentos acessíveis e refeições adaptáveis à sua rotina, sem prescrição de quantidades.'],
-  ['check-circle', 'Carrinho fértil', 'Bônus 2', 'Alimentos-chave para uma alimentação voltada à fertilidade do casal, organizados por grupo, com lista de compras semanal.'],
-  ['map-pin', 'Menu fora de casa', 'Bônus 3', 'Orientações para escolher bem em restaurantes, viagens, festas e delivery, sem abrir mão da vida social.'],
+  ['check-circle', 'Check-list', 'o que o meu corpo já está me contando sobre a minha fertilidade'],
+  ['test-tubes', 'Guia dos exames da fertilidade', ''],
+  ['apple', 'Cardápio fértil', 'sugestão de cardápio do café da manhã ao jantar'],
+  ['sprout', 'Carrinho fértil', 'alimentos-chave e a lista de compras da semana'],
+  ['map-pin', 'Menu fora de casa', 'como escolher bem em qualquer ocasião'],
+  ['moon', 'Guia para dormir melhor', 'o sono que a sua fertilidade pede'],
+  ['home', 'Casa fértil', 'guia de redução de disruptores endócrinos'],
+  ['calendar-cycle', 'Meu mapa menstrual', 'entendendo o ciclo mês a mês'],
+  ['couple-heart', 'Guia dele', 'o plano de 90 dias que ele consegue seguir'],
+  ['embryo', 'FIV fase a fase', 'o cardápio de cada etapa do protocolo'],
 ];
 ---
 <section class="section bonus">
@@ -18,17 +25,17 @@ const bonus = [
       </div>
       <p class="highlight t-body-md w-medium c-heading"><Icon name="sparkle" size={24} />Mais autonomia para montar seu prato e entender o porquê de cada escolha.</p>
     </div>
-    <ul class="list">
-      {bonus.map(([icon, title, tag, desc]) => (
-        <li class="card item" data-reveal>
-          <Badge icon={icon} size="L" color="amarelo" />
+    <ol class="card list">
+      {bonus.map(([icon, title, desc], i) => (
+        <li class="item" data-reveal>
+          <Badge icon={icon} size="S" color="amarelo" />
           <div class="txt">
-            <h3 class="title"><span class="t-body-md w-medium c-heading">{title}</span><span class="tag">{tag}</span></h3>
-            <p class="t-body-sm c-secondary">{desc}</p>
+            <h3 class="title"><span class="t-body-md w-medium c-heading">{title}</span><span class="tag">Bônus {i + 1}</span></h3>
+            {desc && <p class="t-body-sm c-secondary">{desc}</p>}
           </div>
         </li>
       ))}
-    </ul>
+    </ol>
   </div>
 </section>
 
@@ -39,15 +46,18 @@ const bonus = [
   .head p { max-width: 500px; }
   .highlight { display: flex; align-items: center; gap: 16px; padding: 16px 24px 16px 20px; background: var(--lavender-50); border-radius: var(--radius-2xl); max-width: 504px; }
   .highlight :global(.icon) { color: var(--navy-700); flex: none; }
-  .list { display: flex; flex-direction: column; gap: 16px; }
-  .item { display: flex; gap: 20px; padding: 32px; border-color: var(--lavender-100); transition: transform .3s ease, box-shadow .3s ease; }
-  .item:hover { transform: translateY(-3px); box-shadow: 0 24px 40px -28px rgba(45, 49, 132, .3); }
-  .item :global(.badge) { flex: none; }
-  .txt { display: flex; flex-direction: column; gap: 8px; }
+  .text { position: sticky; top: 112px; }
+  .list { padding: 8px 32px; border-color: var(--lavender-100); }
+  .item { display: flex; align-items: center; gap: 16px; padding: 18px 0; }
+  .item + .item { border-top: var(--hairline) solid var(--lavender-200); }
+  .txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .title { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-weight: inherit; }
   @media (max-width: 1279px) { .grid { grid-template-columns: 1fr 1.2fr; gap: 56px; } }
   @media (max-width: 1023px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
+  @media (max-width: 1023px) { .text { position: static; } }
   @media (max-width: 767px) {
-    .item { flex-direction: column; gap: 16px; padding: 24px; }
+    .list { padding: 4px 20px; }
+    .item { align-items: flex-start; gap: 12px; padding: 16px 0; }
+    .title { gap: 8px; }
   }
 </style>

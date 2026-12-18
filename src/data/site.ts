@@ -11,6 +11,5 @@ export const site = {
     tiktok: 'https://tiktok.com/@PROVISORIO',
     whatsapp: 'https://wa.me/5500000000000',
   },
-  // TODO: número do CRN
-  crn: 'Nutricionista · CRN [00000]',
+  crn: 'Nutricionista · CRN3 52487',
 };

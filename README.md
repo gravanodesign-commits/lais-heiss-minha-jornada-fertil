@@ -42,7 +42,5 @@ public/
 
 - [ ] Link do checkout da Hotmart (`src/data/site.ts → checkout`)
 - [ ] Perfis da Laís: Instagram, YouTube, TikTok, WhatsApp (`src/data/site.ts → social`)
-- [ ] Número do CRN (`src/data/site.ts → crn`)
-- [ ] Títulos das aulas dos módulos 2 a 7 (`src/components/sections/Curso.astro`)
 - [ ] Depoimentos reais (`src/components/sections/Autoridade.astro`)
 - [ ] Domínio definitivo (`astro.config.mjs → site`)

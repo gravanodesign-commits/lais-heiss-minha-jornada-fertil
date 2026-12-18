@@ -10,17 +10,15 @@ const numbers = [
   ['play-circle', '30 aulas gravadas', 'para assistir no seu ritmo'],
   ['download', 'Materiais em PDF', 'guias, cardápios e planilha'],
 ];
-// TODO: títulos das aulas dos módulos 2 a 7 (no Figma só o módulo 1 está detalhado)
 const modules: { title: string; meta: string; lessons: string[] }[] = [
   { title: 'Por onde sua fertilidade realmente começa', meta: '3 aulas', lessons: ['Fertilidade é coisa do casal: entenda os dois lados da equação', 'O que ninguém te contou sobre nutrição e fertilidade', 'Preparar o corpo antes de engravidar: vale a pena?'] },
-  { title: 'Decodificando os sinais do seu corpo', meta: '3 aulas · 2 PDFs', lessons: [] },
-  { title: 'O prato que prepara você para engravidar', meta: '5 aulas · 3 PDFs', lessons: [] },
-  { title: 'Vida fértil além do prato', meta: '3 aulas · 2 PDFs', lessons: [] },
-  { title: 'Universo feminino: entendendo seu corpo', meta: '7 aulas · 1 planilha', lessons: [] },
-  { title: 'O papel dele nessa história', meta: '5 aulas · 1 PDF', lessons: [] },
-  { title: 'Nutrição a favor da sua FIV', meta: '4 aulas · 1 PDF', lessons: [] },
+  { title: 'Decodificando os sinais do seu corpo', meta: '3 aulas · 2 PDFs', lessons: ['Os sinais de alerta que passam despercebidos', 'Exames que toda tentante deveria entender', 'O peso invisível da espera: cuidando de você nessa jornada'] },
+  { title: 'O prato que prepara você para engravidar', meta: '5 aulas · 3 PDFs', lessons: ['Os pilares da nutrição fértil', 'O inimigo silencioso: inflamação e estresse oxidativo', 'Programação metabólica: o que você come hoje ecoa no futuro do bebê', 'Seu prato ideal: alimentos que trabalham a seu favor', 'Suplementação na fertilidade: o que você precisa saber antes de tomar qualquer coisa'] },
+  { title: 'Vida fértil além do prato', meta: '3 aulas · 2 PDFs', lessons: ['Intestino e sono: os bastidores da sua fertilidade', 'Peso e corpo em equilíbrio (nem de menos, nem de mais)', 'Álcool, tabaco/drogas, cafeína e os “disruptores invisíveis” do dia a dia'] },
+  { title: 'Universo feminino: entendendo seu corpo', meta: '7 aulas · 1 planilha', lessons: ['Os principais fatores femininos que impactam a fertilidade', 'Decifrando seu ciclo e sua janela fértil', 'Resistência insulínica: a peça que muita gente ignora', 'SOP/SOMP: nutrição estratégica para seu diagnóstico', 'Endometriose e adenomiose: cuidando da inflamação por dentro', 'Tireoide: a glândula que pode estar no seu caminho', 'Quando o positivo não se sustenta: perda gestacional e falha de implantação'] },
+  { title: 'O papel dele nessa história', meta: '5 aulas · 1 PDF', lessons: ['Fertilidade masculina: o que realmente importa', 'Entendendo o espermograma além dos números', 'Estilo de vida masculino: o que realmente faz diferença', 'Suplementar faz diferença pra ele? Entenda o que considerar', 'Causas menos conhecidas de infertilidade masculina'] },
+  { title: 'Nutrição a favor da sua FIV', meta: '4 aulas · 1 PDF', lessons: ['As fases da FIV e onde a nutrição entra', 'Preparando o corpo para a coleta de óvulos', 'Nutrindo o momento da transferência', 'Os primeiros dias depois da transferência'] },
 ];
-const count = (meta: string) => parseInt(meta, 10) || 0;
 ---
 <section class="section curso" id="curso">
   <Star x="79.2%" y={130} size={20} />
@@ -43,7 +41,7 @@ const count = (meta: string) => parseInt(meta, 10) || 0;
     <div class="accordion" id="modulos" data-accordion>
       {modules.map((m, i) => {
         const n = String(i + 1).padStart(2, '0');
-        const lessons = m.lessons.length ? m.lessons : Array.from({ length: count(m.meta) }, () => '[Título da aula]');
+        const lessons = m.lessons;
         return (
           <details class="module" open={i === 0} data-reveal>
             <summary>
