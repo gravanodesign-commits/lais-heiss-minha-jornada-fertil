@@ -4,7 +4,7 @@ import Badge from '../Badge.astro';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
 import Arrow from '../Arrow.astro';
-import { site } from '../../data/site';
+import { site, priceText } from '../../data/site';
 const inclui = ['7 módulos', '30 aulas gravadas', '12 meses de acesso', 'Suporte pela plataforma'];
 ---
 <section class="section oferta" id="oferta">
@@ -35,10 +35,11 @@ const inclui = ['7 módulos', '30 aulas gravadas', '12 meses de acesso', 'Suport
       <hr />
       <div class="price">
         <p class="t-overline c-muted">Investimento</p>
+        {priceText.temDesconto && <p class="from t-body-md c-muted">De <s>{priceText.de}</s> por</p>}
         <div class="value-row">
-          <p class="t-display w-bold c-heading value">R$ 397</p>
+          <p class="t-display w-bold c-heading value">{priceText.por}</p>
           <Arrow width={45} />
-          <p class="note per-day">menos de<br />R$1,10 por dia</p>
+          <p class="note per-day">menos de<br />{priceText.porDia} por dia</p>
         </div>
         <p class="t-caption c-muted">com as opções de pagamento apresentadas no momento da compra</p>
       </div>
@@ -64,6 +65,7 @@ const inclui = ['7 módulos', '30 aulas gravadas', '12 meses de acesso', 'Suport
   .price { display: flex; flex-direction: column; gap: 4px; width: 100%; }
   .value-row { display: flex; align-items: center; gap: 12px; }
   .value { white-space: nowrap; }
+  .from s { text-decoration-thickness: 1.5px; text-decoration-color: var(--lavender-500); }
   .value-row :global(.note-arrow) { transform: translateY(-4px); }
   .per-day { font-size: 26px; color: var(--lavender-600); transform: rotate(-4deg); }
   .offer :global(.buy) { width: 100%; }

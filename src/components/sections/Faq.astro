@@ -3,7 +3,7 @@ import Eyebrow from '../Eyebrow.astro';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
 import Arrow from '../Arrow.astro';
-import { site } from '../../data/site';
+import { site, priceText } from '../../data/site';
 const faq = [
   ['Para quem é o Minha Jornada Fértil?', 'Para mulheres e casais em diferentes momentos da jornada para engravidar: desde quem está se planejando para começar até quem já enfrenta dificuldades, recebeu algum diagnóstico ou está passando por reprodução assistida.'],
   ['Estou fazendo FIV. O curso serve para mim?', 'Sim. Existe um módulo específico para quem está passando por uma FIV, abordando a preparação para diferentes momentos do protocolo, da coleta aos dias depois da transferência. O curso atua como conteúdo educativo e não substitui as orientações da equipe responsável pelo seu tratamento.'],
@@ -12,7 +12,7 @@ const faq = [
   ['Por quanto tempo terei acesso?', 'Você terá acesso ao curso durante 12 meses.'],
   ['Onde vou assistir às aulas?', 'O curso é on-line, com aulas gravadas disponibilizadas pela plataforma Hotmart, para que você possa assistir no seu ritmo.'],
   ['Existe suporte?', 'Sim. Você contará com suporte pela plataforma Hotmart.'],
-  ['Quanto custa?', 'O investimento é de R$ 397, com as opções de pagamento apresentadas no momento da compra.'],
+  ['Quanto custa?', priceText.temDesconto ? `O valor do curso é ${priceText.de}, mas neste momento você entra por ${priceText.por}, com as opções de pagamento apresentadas no momento da compra.` : `O investimento é de ${priceText.por}, com as opções de pagamento apresentadas no momento da compra.`],
   ['Existe garantia?', 'Sim. Você tem 7 dias de garantia, conforme as condições apresentadas na plataforma.'],
 ];
 const social = [['instagram', 'Instagram'], ['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['whatsapp', 'WhatsApp']] as const;

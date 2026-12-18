@@ -38,6 +38,20 @@ public/
 2. "Add New → Project" e importar este repositório. A Vercel detecta o Astro sozinha.
 3. Em "Domains", apontar o domínio do curso.
 
+## Mudar o preço
+
+Em `src/data/site.ts`, edite `price`:
+
+```ts
+export const price = { de: 397, por: 197, diasDeAcesso: 365 };
+```
+
+- `de`: preço cheio, aparece riscado ("De R$ 397 por").
+- `por`: preço da oferta. Se for igual ao `de`, o riscado some.
+- "menos de R$ X por dia" e a resposta "Quanto custa?" do FAQ são recalculados sozinhos.
+
+Ao salvar no GitHub, a Vercel publica a nova versão em cerca de 1 minuto.
+
 ## Pendências de conteúdo
 
 - [ ] Link do checkout da Hotmart (`src/data/site.ts → checkout`)
