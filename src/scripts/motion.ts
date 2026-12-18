@@ -36,6 +36,25 @@ acc?.addEventListener('toggle', (e) => {
   if (d.open) $$<HTMLDetailsElement>('details', acc).forEach((o) => { if (o !== d) o.open = false; });
 }, true);
 
+/* Depoimentos: carrossel e "Ler mais" */
+document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((c) => {
+  const track = c.querySelector<HTMLElement>('[data-track]')!;
+  const prev = c.querySelector<HTMLButtonElement>('[data-prev]')!;
+  const next = c.querySelector<HTMLButtonElement>('[data-next]')!;
+  const step = () => (track.firstElementChild as HTMLElement).offsetWidth + 20;
+  const sync = () => { prev.disabled = track.scrollLeft < 4; next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; };
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('scroll', sync, { passive: true });
+  c.querySelectorAll<HTMLElement>('[data-clamp]').forEach((t) => {
+    t.classList.add('clamped');
+    const btn = t.parentElement!.querySelector<HTMLButtonElement>('[data-more]')!;
+    if (t.scrollHeight > t.clientHeight + 2) btn.hidden = false; else t.classList.remove('clamped');
+    btn.addEventListener('click', () => { const open = t.classList.toggle('clamped'); btn.textContent = open ? 'Ler mais' : 'Ler menos'; });
+  });
+  sync();
+});
+
 /* Contadores */
 const counters = $$('[data-count]');
 const fmt = (n: number) => n.toLocaleString('pt-BR');

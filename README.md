@@ -42,5 +42,4 @@ public/
 
 - [ ] Link do checkout da Hotmart (`src/data/site.ts → checkout`)
 - [ ] Perfis da Laís: Instagram, YouTube, TikTok, WhatsApp (`src/data/site.ts → social`)
-- [ ] Depoimentos reais (`src/components/sections/Autoridade.astro`)
 - [ ] Domínio definitivo (`astro.config.mjs → site`)

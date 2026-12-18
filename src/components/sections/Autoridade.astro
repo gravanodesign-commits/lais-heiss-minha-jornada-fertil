@@ -5,6 +5,7 @@ import Icon from '../Icon.astro';
 import Star from '../Star.astro';
 import Heart from '../Heart.astro';
 import { site } from '../../data/site';
+import { reviews, googleRating } from '../../data/reviews';
 const specs = [['ovum', 'Fertilidade'], ['pregnant', 'Gestação'], ['baby', 'Nutrição do bebê']];
 const nums = [
   ['calendar', '9 anos', 'de atuação na área', 9, '', ' anos'],
@@ -62,17 +63,27 @@ const nums = [
       <header class="dep-head center" data-reveal>
         <Eyebrow tone="dark">Depoimentos</Eyebrow>
         <h3 class="t-h4 w-medium c-on-action">O que dizem quem já fez essa jornada</h3>
+        <p class="rating t-body-sm"><span class="stars" aria-hidden="true">★★★★★</span><strong>{googleRating.score}</strong> · {googleRating.count} avaliações no Google</p>
       </header>
-      <!-- TODO: substituir pelos depoimentos reais (vídeo, print ou relato autorizado) -->
-      <ul class="deps">
-        {[0, 1, 2].map(() => (
-          <li class="dep" data-reveal>
-            <Icon name="quote" size={24} />
-            <p class="t-body-lg c-on-action">[Depoimento em vídeo, print ou relato autorizado]</p>
-            <div class="author"><span class="avatar"></span><div><p class="t-label-lg w-medium c-on-action">Nome da paciente</p><p class="t-caption" style="color:var(--text-disabled)">Momento da jornada</p></div></div>
-          </li>
-        ))}
-      </ul>
+      <div class="deps-wrap" data-carousel>
+        <ul class="deps" data-track>
+          {reviews.map((r, i) => (
+            <li class="dep">
+              <div class="dep-top"><Icon name="quote" size={24} /><span class="stars" aria-label="5 estrelas">★★★★★</span></div>
+              <div class="dep-text t-body-md c-on-action" data-clamp>{r.text.split('\n').map(p => <p>{p}</p>)}</div>
+              <button type="button" class="more t-label-md w-medium" data-more hidden>Ler mais</button>
+              <div class="author">
+                <img class="avatar" src={`/img/reviews/${String(i).padStart(2, '0')}.webp`} alt="" width="40" height="40" loading="lazy" />
+                <div><p class="t-label-lg w-medium c-on-action">{r.name}</p><p class="t-caption src">Avaliação no Google</p></div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="deps-nav">
+          <button type="button" class="nav-btn" data-prev aria-label="Depoimentos anteriores"><Icon name="arrow-right" size={20} /></button>
+          <button type="button" class="nav-btn" data-next aria-label="Próximos depoimentos"><Icon name="arrow-right" size={20} /></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -109,11 +120,28 @@ const nums = [
   .nums :global(.icon) { color: var(--yellow-300); }
 
   .dep-head { margin-top: 72px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
-  .deps { margin-top: 72px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-  .dep { display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: var(--radius-2xl); background: var(--lavender-700); border: var(--hairline) dashed var(--lavender-400); }
+  .rating { display: inline-flex; align-items: center; gap: 8px; color: rgba(255,255,255,.85); }
+  .rating strong { color: #fff; font-weight: 500; }
+  .stars { color: var(--yellow-300); letter-spacing: 2px; font-size: 16px; line-height: 1; }
+  .deps-wrap { margin-top: 56px; }
+  .deps { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 0; padding-bottom: 4px; scrollbar-width: none; }
+  .deps::-webkit-scrollbar { display: none; }
+  .dep { flex: 0 0 calc((100% - 40px) / 3); scroll-snap-align: start; display: flex; flex-direction: column; gap: 16px; padding: 32px; border-radius: var(--radius-2xl); background: var(--lavender-700); border: var(--hairline) solid rgba(255,255,255,.22); }
+  .dep-top { display: flex; align-items: center; justify-content: space-between; }
   .dep :global(.icon) { color: var(--yellow-300); }
-  .author { display: flex; align-items: center; gap: 12px; }
-  .avatar { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.18); }
+  .dep-text { display: flex; flex-direction: column; gap: 10px; }
+  .dep-text.clamped { display: -webkit-box; -webkit-line-clamp: 7; -webkit-box-orient: vertical; overflow: hidden; }
+  .dep-text.clamped p { display: inline; }
+  .dep-text.clamped p + p::before { content: " "; }
+  .more { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--yellow-200); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .author { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 8px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: rgba(255,255,255,.18); flex: none; }
+  .src { color: rgba(255,255,255,.6); }
+  .deps-nav { display: flex; justify-content: center; gap: 12px; margin-top: 32px; }
+  .nav-btn { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); border: var(--hairline) solid rgba(255,255,255,.3); color: #fff; cursor: pointer; transition: background-color .2s ease; }
+  .nav-btn:hover { background: rgba(255,255,255,.18); }
+  .nav-btn:disabled { opacity: .35; cursor: default; }
+  .nav-btn[data-prev] :global(.icon) { transform: scaleX(-1); }
 
   @media (max-width: 1279px) {
     .content { grid-template-columns: 400px 1fr; gap: 64px; }
@@ -123,7 +151,7 @@ const nums = [
     .content { grid-template-columns: 1fr; justify-items: center; gap: 72px; }
     .photo { transform: none; }
     .text { max-width: 640px; justify-self: stretch; }
-    .deps { grid-template-columns: 1fr; }
+    .dep { flex-basis: calc((100% - 20px) / 2); }
   }
   @media (max-width: 767px) {
     .photo { width: 334px; height: 420px; }
@@ -139,7 +167,8 @@ const nums = [
     .nums { grid-template-columns: 1fr; }
     .nums li { flex-direction: row; align-items: center; gap: 12px; padding: 14px 18px; }
     .nums li .t-h3 { font-size: 26px; flex: none; }
-    .dep-head, .deps { margin-top: 48px; }
+    .dep-head { margin-top: 48px; } .deps-wrap { margin-top: 40px; }
+    .dep { flex-basis: 86%; }
     .dep { padding: 24px; }
   }
 </style>
